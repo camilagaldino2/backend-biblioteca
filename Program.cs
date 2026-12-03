@@ -1,23 +1,17 @@
-var builder = WebApplication.CreateBuilder(args);
+using backendbiblioteca.Data;
+using backendbiblioteca.Repositories;
+using backendbiblioteca.Services;
 
-// Add services to the container.
-
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+builder.Services.AddSingleton<ConexaoBanco>();
 
-var app = builder.Build();
+builder.Services.AddScoped<AlunoRepository>();
+builder.Services.AddScoped<LivroRepository>();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
+builder.Services.AddScoped<AlunoService>();
+builder.Services.AddScoped<LivroService>();
 
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
+WebApplication app = builder.Build();
 app.MapControllers();
-
 app.Run();
